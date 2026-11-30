@@ -42,4 +42,9 @@ public class WorkspacesController : Controller
 
         return View(workspaces);
     }
+    [HttpGet("workspace/demo/{id:int}")]
+    public IActionResult RoutingDemo(int id)
+    {
+        return Content($"Workspace ID: {id}");
+    }
 }
