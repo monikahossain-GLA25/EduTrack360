@@ -1,0 +1,125 @@
+﻿@model WorkspaceFormViewModel
+
+@{
+    var domains =
+        (IEnumerable<PreparationDomain>)ViewBag.DomainRows;
+
+    var options =
+        (IEnumerable<PreparationOption>)ViewBag.OptionRows;
+}
+
+<div asp-validation-summary="All"
+     class="text-danger mb-3"></div>
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control"
+           placeholder="e.g. SQUARE .NET Preparation" />
+    <span asp-validation-for="Name"
+          class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="PreparationDomainId"
+           class="form-label"></label>
+
+    <select asp-for="PreparationDomainId"
+            class="form-select"
+            id="domainSelect">
+
+        <option value="">-- Select Domain --</option>
+
+        @foreach (var domain in domains)
+        {
+            <option value="@domain.Id"
+                    data-label="@domain.OptionLabel">
+                @domain.Name
+            </option>
+        }
+    </select>
+
+    <span asp-validation-for="PreparationDomainId"
+          class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="PreparationOptionId"
+           class="form-label"
+           id="optionLabel"></label>
+
+    <select asp-for="PreparationOptionId"
+            class="form-select"
+            id="optionSelect">
+
+        <option value="">Other / Enter Custom</option>
+
+        @foreach (var option in options)
+        {
+            <option value="@option.Id"
+                    data-domain="@option.PreparationDomainId"
+                    data-name="@option.Name">
+                @option.PreparationDomain?.Name - @option.Name
+            </option>
+        }
+    </select>
+
+    <span asp-validation-for="PreparationOptionId"
+          class="text-danger"></span>
+</div>
+
+<div class="mb-3" id="customOptionGroup">
+    <label asp-for="CustomOptionName"
+           class="form-label"></label>
+    <input asp-for="CustomOptionName"
+           class="form-control"
+           id="customOptionInput"
+           placeholder="e.g. Biotechnology" />
+    <span asp-validation-for="CustomOptionName"
+          class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Goal" class="form-label"></label>
+    <textarea asp-for="Goal"
+              class="form-control"
+              rows="2"></textarea>
+    <span asp-validation-for="Goal"
+          class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description"
+           class="form-label"></label>
+    <textarea asp-for="Description"
+              class="form-control"
+              rows="3"></textarea>
+    <span asp-validation-for="Description"
+          class="text-danger"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="StartDate"
+               class="form-label"></label>
+        <input asp-for="StartDate"
+               class="form-control" />
+        <span asp-validation-for="StartDate"
+              class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label asp-for="TargetDate"
+               class="form-label"></label>
+        <input asp-for="TargetDate"
+               class="form-control" />
+        <span asp-validation-for="TargetDate"
+              class="text-danger"></span>
+    </div>
+</div>
+
+<div class="form-check mb-3">
+    <input asp-for="IsActive"
+           class="form-check-input" />
+    <label asp-for="IsActive"
+           class="form-check-label"></label>
+</div>
